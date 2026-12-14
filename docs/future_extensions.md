@@ -1,6 +1,6 @@
 # Possible future extensions
 
-Ideas that build on this project but are outside the MEEN 615 scope (see `docs/project_scope.md`). Not part of the course deliverables.
+Ideas that build on this project but are outside the MEEN 615 scope. Not part of the course deliverables.
 
 ## 1. Thermo-mechanical warpage of a bi-material die/substrate strip
 

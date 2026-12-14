@@ -1,6 +1,6 @@
 # Second-Law Analysis and Constrained Optimization of a Liquid-Cooled Cold Plate for a 1 kW Electronic Heat Source
 
-AI processors now dissipate close to 1 kW, and their cold plates are usually sized by minimizing thermal resistance, a criterion that always asks for more coolant flow. This project asks how much flow, and what channel geometry, is actually worth it once friction is counted as well. We built a steady, reduced-order Python model of a water-cooled copper microchannel cold plate (1 kW on 30 × 30 mm, water properties from CoolProp), validated it without tuning against the experiments of Qu and Mudawar (2002), and used entropy generation and lost work (exergy destruction) to choose the channel width, fin thickness and flow rate under device-temperature, pressure-drop and laminar-flow limits. The full write-up is [docs/final_report.md](docs/final_report.md) (Word version: [docs/final_report.docx](docs/final_report.docx)).
+AI processors now dissipate close to 1 kW, and their cold plates are usually sized by minimizing thermal resistance, a criterion that always asks for more coolant flow. This project asks how much flow, and what channel geometry, is actually worth it once friction is counted as well. We built a steady, reduced-order Python model of a water-cooled copper microchannel cold plate (1 kW on 30 × 30 mm, water properties from CoolProp), validated it without tuning against the experiments of Qu and Mudawar (2002), and used entropy generation and lost work (exergy destruction) to choose the channel width, fin thickness and flow rate under device-temperature, pressure-drop and laminar-flow limits.
 
 MEEN 615 (Advanced Engineering Thermodynamics), Texas A&M University, Fall 2026.
 
@@ -196,9 +196,6 @@ python analysis/run_phase1_checks.py           # robustness checks; or name part
 python analysis/make_report_figures.py         # Figures 3-9 and 12-17 (or one: B C D E F G H I J1 J2 J3 J4 J5)
 python analysis/make_geometry_figures.py       # Figures 1-2
 
-# report: Markdown to Word
-pip install pypandoc_binary python-docx
-python tools/export_docx.py                    # writes docs/final_report.docx; --word-pdf adds Word's page count (Windows + Word)
 ```
 
 Cautions (report Appendix C): `run_validation.py` without options reruns the full matrix on the 156 points left after the recheck, so the numbers can differ slightly from Tables 6 and 7 (157 points). Do not regenerate `validation/data/*.csv` without need: the digitizer needs Node.js, Poppler (`pdftoppm`) and the paper's PDF, and `fill_csv.py` rewrites the benchmark CSVs.
@@ -254,14 +251,11 @@ config → geometry → correlations → hydraulic + thermal → second_law → 
 | `analysis/make_report_figures.py`, `analysis/make_geometry_figures.py` | report figures from the CSVs |
 | `analysis/results/` | study and check results (CSV) |
 | `figures/` | all figures (PNG) |
-| `docs/final_report.md`, `docs/final_report.docx` | final report and its Word export |
 | `docs/equation_sheet.md` | equations, sources, validity ranges, assumptions |
-| `docs/proposal_submitted.md` | the submitted proposal (scope and objectives) |
 | `docs/project_status.md` | what is done, what is open |
 | `docs/presentation_outline.md` | slide-by-slide outline of the final talk |
 | `docs/design_case_justification.md` | design values against published cold plates |
-| `docs/project_scope.md`, `docs/future_extensions.md` | scope of the course project, ideas beyond it |
-| `tools/export_docx.py` | report Markdown → Word (pandoc + python-docx) |
+| `docs/future_extensions.md` | ideas beyond the course project |
 
 ## Limitations
 
